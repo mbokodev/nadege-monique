@@ -1,18 +1,21 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { siteUrl, seoTitle, seoDescription } from "@/config/seo";
 import { nadege } from "@/config/nadege-monique";
 import { PortfolioContact, PortfolioHeader, PortfolioIcon, PortfolioProjects, PortfolioResume } from "./portfolio-client";
-
-export const metadata: Metadata = {
-  title: "Nadège Monique — Entrepreneure & dirigeante | Portfolio",
-  description: "NGO Sidjeck Nadège Monique, PDG et fondatrice de MBSP SARL. Développement commercial, achats et coordination de projets à Douala.",
-  robots: { index: false, follow: false },
-  openGraph: { title: "Nadège Monique — De la vision à l’action", images: [{ url: "/nadege-monique/portrait.jpeg", width: 842, height: 1280 }] },
-};
 
 function SectionHeading({ label, title, description }: { label: string; title: string; description?: string }) {
   return <div className="nm-section-head"><p className="nm-kicker">{label}</p><h2>{title}</h2>{description && <p>{description}</p>}</div>;
 }
+
+const structuredData = {
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":"Person","@id":`${siteUrl}/#person`,name:nadege.name,alternateName:"Nadège Monique",url:`${siteUrl}/`,image:`${siteUrl}/nadege-monique/portrait.jpeg`,jobTitle:nadege.role,description:seoDescription,email:nadege.email,telephone:nadege.phone,worksFor:{"@id":`${siteUrl}/#mbsp`},workLocation:{"@type":"Place",name:nadege.location},knowsAbout:["Développement commercial B2B","Négociation commerciale","Achats et approvisionnement","Logistique","Coordination de projets"]},
+  {"@type":"Organization","@id":`${siteUrl}/#mbsp`,name:"Mona Business & Service Provider",alternateName:"MBSP SARL",url:"https://mbsp-sarl.com",founder:{"@id":`${siteUrl}/#person`}},
+  {"@type":"WebSite","@id":`${siteUrl}/#website`,url:`${siteUrl}/`,name:"Nadège Monique",inLanguage:"fr-CM",publisher:{"@id":`${siteUrl}/#person`}},
+  {"@type":"ProfilePage","@id":`${siteUrl}/#profile`,url:`${siteUrl}/`,name:seoTitle,description:seoDescription,inLanguage:"fr-CM",mainEntity:{"@id":`${siteUrl}/#person`},isPartOf:{"@id":`${siteUrl}/#website`}}
+ ]
+};
 
 const impact = [
   { value: "+40 %", title: "Chiffre d’affaires en un an", text: "Une progression soutenue par la prospection B2B." },
@@ -23,6 +26,7 @@ const impact = [
 export default function PortfolioPage() {
   return (
     <div className="nm-site" id="nm-top">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}} />
       <a className="nm-skip" href="#nm-content">Aller au contenu</a>
       <PortfolioHeader />
       <main className="nm-shell" id="nm-content">

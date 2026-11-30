@@ -22,6 +22,6 @@ Dépôt GitHub : `mbokodev/nadege-monique`, branche `main`. Type de build : Dock
 
 Le domaine prévu est `nadegemonique.com`, configuré par défaut dans le build. Activer HTTPS Let's Encrypt après vérification DNS.
 
-Le formulaire prépare un message via `mailto:` ; le visiteur vérifie et envoie depuis sa messagerie. Aucun envoi automatique côté serveur. L’indexation reste désactivée pendant la validation du contenu.
+Le formulaire prépare un message via `mailto:` ; le visiteur vérifie et envoie depuis sa messagerie. Aucun envoi automatique côté serveur. Le SEO technique autorise l’indexation sur `nadegemonique.com`. Voir `docs/seo.md` pour le sitemap et les étapes Google Search Console.
 
 Ajouter un webhook GitHub pour les événements push afin de déployer automatiquement `main` une fois le service Dokploy configuré. Ne jamais ajouter son URL secrète au dépôt.
