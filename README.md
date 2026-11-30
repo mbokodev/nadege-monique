@@ -1,0 +1,27 @@
+# Nadège Monique — nadegemonique.com
+
+Projet Next.js indépendant contenant uniquement le portfolio Nadège Monique, ses données et ses trois images. Le design, les interactions, les polices locales et les mentions de démonstration sont conservés.
+
+## Développement
+
+```sh
+npm ci
+npm run dev -- --port 3009
+```
+
+Le portfolio est servi à `/` ; `/nadege-monique` redirige vers `/`.
+
+## Docker et Dokploy
+
+```sh
+docker build -t nadege-monique .
+docker run -d --name nadege-monique --restart unless-stopped -p 3000:3000 nadege-monique
+```
+
+Dépôt GitHub : `mbokodev/nadege-monique`, branche `main`. Type de build : Dockerfile, fichier `Dockerfile`, contexte `.`, port du conteneur `3000`.
+
+Le domaine prévu est `nadegemonique.com`, configuré par défaut dans le build. Activer HTTPS Let's Encrypt après vérification DNS.
+
+Le formulaire prépare un message via `mailto:` ; le visiteur vérifie et envoie depuis sa messagerie. Aucun envoi automatique côté serveur. L’indexation reste désactivée pendant la validation du contenu.
+
+Ajouter un webhook GitHub pour les événements push afin de déployer automatiquement `main` une fois le service Dokploy configuré. Ne jamais ajouter son URL secrète au dépôt.
