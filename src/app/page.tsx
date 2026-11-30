@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { nadege } from "@/config/nadege-monique";
-import { DemoDisclaimerBar } from "@/components/demo/demo-disclaimer-bar";
 import { PortfolioContact, PortfolioHeader, PortfolioIcon, PortfolioProjects, PortfolioResume } from "./portfolio-client";
 
 export const metadata: Metadata = {
@@ -24,7 +23,6 @@ const impact = [
 export default function PortfolioPage() {
   return (
     <div className="nm-site" id="nm-top">
-      <DemoDisclaimerBar companyName={nadege.name} detailText="Proposition indépendante de portfolio personnel réalisée par Cédric Nampa. Cette démo est présentée pour validation et ne constitue pas le site officiel de la dirigeante." />
       <a className="nm-skip" href="#nm-content">Aller au contenu</a>
       <PortfolioHeader />
       <main className="nm-shell" id="nm-content">
@@ -112,7 +110,7 @@ export default function PortfolioPage() {
           </div>
         </section>
       </main>
-      <footer className="nm-footer nm-shell"><a className="nm-brand" href="#nm-top"><span className="nm-monogram">nm.</span><span>Nadège Monique</span></a><p>© {new Date().getFullYear()} · Portfolio personnel · Démo par <a href="https://www.cedricnampa.com/">Cédric Nampa</a></p><a href="#nm-top" className="nm-icon-button" aria-label="Retour en haut">↑</a></footer>
+      <footer className="nm-footer nm-shell"><a className="nm-brand" href="#nm-top"><span className="nm-monogram">nm.</span><span>Nadège Monique</span></a><p>© {new Date().getFullYear()} · Portfolio personnel</p><a href="#nm-top" className="nm-icon-button" aria-label="Retour en haut">↑</a></footer>
     </div>
   );
 }

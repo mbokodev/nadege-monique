@@ -1,6 +1,6 @@
 # Nadège Monique — nadegemonique.com
 
-Projet Next.js indépendant contenant uniquement le portfolio Nadège Monique, ses données et ses trois images. Le design, les interactions, les polices locales et les mentions de démonstration sont conservés.
+Projet Next.js indépendant contenant uniquement le portfolio Nadège Monique, ses données et ses trois images. Le design, les interactions et les polices locales sont conservés. Les mentions de démonstration ont été retirées.
 
 ## Développement
 
